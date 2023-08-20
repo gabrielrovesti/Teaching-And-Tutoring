@@ -1,6 +1,8 @@
 #include <iostream>
 #include <vector>
 #include <string>
+
+
 using namespace std;
 
 class Allenamento {
@@ -52,26 +54,26 @@ class FitApp {
         vector<const Allenamento*> a;
     public:
         vector<Ciclismo> salita(double perc) const {
-        vector<Ciclismo> v;
-        for (int i = 0; i < a.size(); ++i) {
-        Ciclismo* c = dynamic_cast<Ciclismo*>(const_cast<Allenamento*>(a[i]));
-        if (c && (100/c->getDistanza())*c -> getSalita() > perc)
-        v.push_back(*c);
-        }
-        return v;
+            vector<Ciclismo> v;
+            for (int i = 0; i < a.size(); ++i) {
+            Ciclismo* c = dynamic_cast<Ciclismo*>(const_cast<Allenamento*>(a[i]));
+            if (c && (100/c->getDistanza())*c -> getSalita() > perc)
+            v.push_back(*c);
+            }
+            return v;
         }  
     
         vector<Allenamento*> calorie(int x) const {
-        vector<Allenamento*> v;
-        for (int i = 0; i < a.size(); ++i) {
-            if (a[i] -> calorie() > x) {
-            Nuoto* n = dynamic_cast<Nuoto*>(const_cast<Allenamento*>( a[i] ));
-            if (n && n -> getStile() == "libero")
-            v.push_back(a[i] -> clone());
-            else v.push_back(a[i] -> clone());
+            vector<Allenamento*> v;
+            for (int i = 0; i < a.size(); ++i) {
+                if (a[i] -> calorie() > x) {
+                Nuoto* n = dynamic_cast<Nuoto*>(const_cast<Allenamento*>( a[i] ));
+                if (n && n -> getStile() == "libero")
+                v.push_back(a[i] -> clone());
+                else v.push_back(a[i] -> clone());
+                } 
             } 
-        } 
-        return v;
+            return v;
         }
 
         void insert(Corsa* p) {
@@ -81,6 +83,7 @@ class FitApp {
             if (c && c -> getSterrato() > record)
             record = c -> getSterrato(); }
             if (p -> getSterrato() > record) a.push_back(p);
+            else throw "NoInsert";
         }
 
         int conta(double lim) {

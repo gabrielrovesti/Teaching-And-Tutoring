@@ -9,12 +9,12 @@ vector<fstream*> Fun (const vector<const ios*>& v){
         istream *i=dynamic_cast<istream*>(const_cast<ios*>(*cit));
         ostream *o=dynamic_cast<ostream*>(const_cast<ios*>(*cit));
         if(i && o){
-            if(i->tellg()>o->tellp()){
+            if(i->tellg() > o->tellp()){
                 i->setstate(ios::goodbit);
             }
         }
         fstream *f=dynamic_cast<fstream*>(const_cast<ios*>(*cit));
-        if(f && (f->rdstate() && std::ifstream::failbit == 0) && f->is_open()){
+        if(f && f->rdstate() == 0 && f->is_open()){
             f->close();
             res.push_back(f);
         }

@@ -64,27 +64,23 @@ class dList{
             f = l = 0;
         }
     }
-    static bool isLess(const nodo* n1, const nodo* n2){
-        if(!n1 && !n2) return false;
-        if(!n1) return true;
-        if(!n2) return false;
-        if(n1->info < n2->info) return true;
-        if(n1->info > n2->info) return false;
-        return isLess(n1->next, n2->next);
-    }
 
     public:
+
     dList(unsigned int k, const T& t): first(0), last(0){
         for(unsigned int i=0; i<k; i++){
             insertBack(t);
         }
     }
+
     dList(const dList& dl): first(0), last(0){
         deep_copy(dl.first, first, last);
     }
+
     ~dList(){
         destroy(first);
     }
+
     dList& operator=(const dList& dl){
         if(this != &dl){
             destroy(first);
@@ -92,6 +88,7 @@ class dList{
         }
         return *this;
     }
+
     void insertFront(const T& t){
         if(first){
             first = new nodo(t, first, 0);
@@ -101,6 +98,7 @@ class dList{
             (first->next)->prev = first;
         }
     }
+
     void insertBack(const T& t){
         if(last){
             last = new nodo(t, 0, last);
@@ -110,10 +108,26 @@ class dList{
             first = last = new nodo(t);
         }
     }
+
+    /*
+    dList<T> rende disponibile un opportuno overloading di operator< che implementa l'ordinamento lessicografico
+    */
+
+    // senza funzioni ausiliarie
     bool operator<(const dList& dl) const{
-        if(this == &dl) return false;
-        return isLess(first, dl.first);
+        nodo* p = first;
+        nodo* q = dl.first;
+        while(p && q){
+            if(p->info < q->info) return true;
+            if(q->info < p->info) return false;
+            p = p->next;
+            q = q->next;
+        }
+        if(p) return false;
+        if(q) return true;
+        return false;
     }
+
     class const_iterator{
         friend class dList<T>;
         private:
@@ -184,6 +198,7 @@ class dList{
         }
     };
     const_iterator begin() const{
+        if(!first) return const_iterator();
         return const_iterator(first, false);
     }
     const_iterator end() const{
