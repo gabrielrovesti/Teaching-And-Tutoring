@@ -16,12 +16,10 @@ class D: public B {
     private:
 	    Z y; 
     public:
-	// ridefinizione di operator= in modo che il suo comportamento coincida con quello dell'assegnazione standard di D
-    
+        
 };
 
-
 int main(){
-	return 0;
+	
 }
 

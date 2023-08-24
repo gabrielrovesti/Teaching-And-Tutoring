@@ -12,8 +12,9 @@ class Fallimento{
 };
 
 long Fun(const ios& s){
+    if(s.fail()) throw Fallimento("Errore");
+    
     ifstream* i=dynamic_cast<ifstream*>(const_cast<ios*>(&s));
-    if(i->fail()) throw Fallimento("Errore");
     if(!i) return -2; //non è un ifstream
     //Variante se ifstream fosse const (const ifstream)
     //if(!dynamic_cast<const ifstream*>(&s)) return -2;
