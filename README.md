@@ -1,7 +1,7 @@
 # Teaching & Tutoring
 
 > *Zibaldone, quisquilie, bagattelle.*
-> Undici anni di lezioni, semplici (per davvero).
+> Dieci anni di lezioni, semplici (per davvero).
 
 Qui dentro c'è quello che resta di anni di ripetizioni, tutorati e lezioni: appunti scritti al volo, esercizi risolti, codice, schemi, temi d'esame smontati pezzo per pezzo. Non è un corso ordinato. È un banco di lavoro, con i segni di chi ci ha lavorato.
 
